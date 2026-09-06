@@ -81,9 +81,10 @@ int main(int, char **)
     std::cout << "CUDA_cuBLAS_MatrixAdditionNxN: Performs NxN matrix addition." << std::endl;
     std::cout << "Enter order (N) of matrices (both matrices must be square matrices and must have the same order): ";
     unsigned int order_n = read_number_from_stdin<unsigned int>("Invalid input for matrix order");
-    if (order_n > MAX_ORDER)
+    if (order_n == 0 || order_n > MAX_ORDER)
     {
         std::cout << "CUDA_cuBLAS_MatrixAdditionNxN: The order you entered is too high. Max allowed value is 10,000. Exiting..." << std::endl;
+        return EXIT_FAILURE;
     }
     size_t matrix_bytes = static_cast<size_t>(order_n) * static_cast<size_t>(order_n) * sizeof(float);
     // Reading matrix A
