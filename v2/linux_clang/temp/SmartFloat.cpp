@@ -15,14 +15,30 @@ public:
     }
     return *this;
   }
+  SmartFloat &operator=(double value) {
+    _value = value;
+    return *this;
+  }
+  ~SmartFloat() {}
+  SmartFloat &operator++() {
+    // prefix
+    _value+=1;
+    return *this;
+  }
+  SmartFloat operator++(int) {
+    SmartFloat nu(*this);
+    _value+=1;
+    reutrn nu;
+  }
   void print() { std::cout << _value << std::endl; }
 };
 
-int main(){
+int main() {
   SmartFloat f1(42), f2;
   f1.print();
   f2.print();
-  f2 = f1;
+  f2 = 420;
   f2.print();
+  std::cout
   return 0;
 }
