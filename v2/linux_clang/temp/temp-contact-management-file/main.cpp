@@ -4,6 +4,7 @@
 
 void callback_db(const bool flagval_db_init, const bool flagval_db_destroy);
 void callback_group_add_name(std::string groupname);
+void callback_group_list();
 
 int main(int argc, char **argv, char **envp) {
   CLI::App app{"Library for your contacts."};
@@ -23,12 +24,13 @@ int main(int argc, char **argv, char **envp) {
   auto *group_cmd =
       app.add_subcommand("group", "Manage groups.")->require_subcommand(1);
   auto *group_cmd_add =
-      group_cmd->add_subcommand("add", "Add a new contact group.")->required();
+      group_cmd->add_subcommand("add", "Add a new contact group.");
   std::string groupname;
   group_cmd_add->add_option("name", groupname)->required();
   group_cmd_add->callback(
       [&groupname]() { callback_group_add_name(groupname); });
-
+  auto *group_cmd_list = group_cmd->add_subcommand("list", "List all groups.");
+  group_cmd_list->callback([]() { callback_group_list(); });
   CLI11_PARSE(app, argc, argv);
   return 0;
 }

@@ -1,7 +1,7 @@
 contactlib
     database
-        init
-        destroy
+        --init
+        --destroy
     group
         add "close friends"
         list
