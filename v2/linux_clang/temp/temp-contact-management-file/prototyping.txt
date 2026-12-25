@@ -1,0 +1,14 @@
+contactlib
+    database
+        init
+        destroy
+    group
+        add "close friends"
+        list
+        edit --id=1 --name-to="very close friends"
+        delete 1
+    contact
+        add --name="arun kumar" --ph="9037673794" --group=1
+        list
+        edit --id=1 --name-to="a j arun kumar" --ph-to="+919037673794" --group-to=2 
+        delete --id=1
