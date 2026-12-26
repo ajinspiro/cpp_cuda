@@ -20,6 +20,8 @@ __attribute__((visibility("hidden"))) void init() {
     std::cout << "Database initialization started." << std::endl;
   else {
     std::cerr << "Database initialization failed." << std::endl;
+    sqlite3_close(db);
+    std::filesystem::remove(dbname);
     return;
   }
   std::cout << "Creating tables... ";
