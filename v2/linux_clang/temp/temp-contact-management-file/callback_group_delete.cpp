@@ -12,11 +12,14 @@ void callback_group_delete(int groupid) {
     return;
   if (!contactlibdb::bind_int(db, stmt, 1, groupid))
     return;
-  int rc = sqlite3_step(stmt);
-  if (rc == SQLITE_ERROR) {
-    std::cout << "Failure: Group doesn't exist." << std::endl;
+  if (sqlite3_step(stmt) != SQLITE_DONE) {
+    std::cerr << "Failure: " << sqlite3_errmsg(db) << std::endl;
+    sqlite3_finalize(stmt);
+    sqlite3_close(db);
     return;
   }
+  if (sqlite3_changes(db) == 0) // checking how many rows are affected
+    std::cout << "Failure: Group doesn't exist." << std::endl;
   sqlite3_finalize(stmt);
   sqlite3_close(db);
 }
