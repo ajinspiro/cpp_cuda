@@ -4,12 +4,15 @@
 
 void callback_group_list() {
   sqlite3 *db = nullptr;
-  if (!contactlibdb::open(db))
+  if (!contactlibdb::open(db)) { 
     return;
+  }
   sqlite3_stmt *stmt = nullptr;
   const char *sql = "SELECT * FROM groups;";
-  if (!contactlibdb::prepare(db, sql, stmt))
+  if (!contactlibdb::prepare(db, sql, stmt)) {
+    sqlite3_close(db);
     return;
+  }
   while (sqlite3_step(stmt) == SQLITE_ROW) {
     int id = sqlite3_column_int(stmt, 0);
     const unsigned char *raw_groupname = sqlite3_column_text(stmt, 1);
