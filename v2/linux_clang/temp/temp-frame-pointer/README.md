@@ -1,0 +1,3 @@
+A frame pointer is a dedicated CPU register (such as rbp on x86-64 or x29 on ARM64) that stores a fixed reference address pointing to the start of the current function's stack frame.
+
+When you optimize code (-O1, -O2, -O3), compilers normally omit the frame pointer (-fomit-frame-pointer) to free up an extra register. Passing -fno-omit-frame-pointer overrides that optimization so debuggers and profilers can reliably walk the call stack.
