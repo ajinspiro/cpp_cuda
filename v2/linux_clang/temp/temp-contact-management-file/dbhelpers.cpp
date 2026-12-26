@@ -35,4 +35,13 @@ bool bind_text(sqlite3 *&ppDb, sqlite3_stmt *&stmt, int pos,
     return false;
   }
 }
+bool bind_int(sqlite3 *&ppDb, sqlite3_stmt *&stmt, int pos, int intval) {
+  if (sqlite3_bind_int(stmt, pos, intval) == SQLITE_OK)
+    return true;
+  else {
+    std::cerr << "Bind failed: " << sqlite3_errmsg(ppDb) << '\n';
+    sqlite3_finalize(stmt);
+    return false;
+  }
+}
 } // namespace contactlibdb
